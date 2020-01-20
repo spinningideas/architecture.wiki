@@ -1,0 +1,1 @@
+https://github.com/justinamiller/awesome-design-patterns
