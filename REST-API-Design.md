@@ -17,9 +17,11 @@ JSON is a lightweight and human-readable format that also allows you to define a
 
 We should document our API and make it easy for API consumers to find what they're looking for and make the requests and interactions that they need to get their work done. See https://www.openapis.org/ and https://swagger.io/specification/
 
+- https://github.com/OAI/OpenAPI-Specification#the-openapi-specification
+
 ## Versioning 
 
-https://stripe.com/blog/api-versioning
+- https://stripe.com/blog/api-versioning
 
 ## Routing Structure
 
