@@ -7,11 +7,11 @@ https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
 
 ### Use HTTPS
 
-Always use HTTPS as a transports so that the API is secure out of the gate and consumers are forced to deal with this immediately.
+Whenever possible enable and use HTTPS as a transport so that the API is secure out of the gate and consumers are forced to deal with this immediately.
 
 ### Use JSON 
 
-JSON is a lightweight and human-readable format. JSON's and define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses formally. 
+JSON is a lightweight and human-readable format that also allows you to define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses. 
 
 ### Enable Documentation
 
