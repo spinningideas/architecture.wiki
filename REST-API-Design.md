@@ -32,7 +32,8 @@ REST suggests you use HTTP methods like GET, POST, PUT, and DELETE.
 - [Google](https://google.aip.dev/)
 - https://cloud.google.com/apis/design
 - [Microsoft](https://github.com/microsoft/api-guidelines)
-- https://github.com/tlhunter/consumer-centric-api-design
+- https://github.com/tlhunter/consumer-centric-api-design 
+   - https://github.com/tlhunter/consumer-centric-api-design/blob/master/pdf/Consumer-Centric%20API%20Design%20v0.4.0.pdf
 - https://www.moesif.com/blog/api-guide/
 
 ## Reading
