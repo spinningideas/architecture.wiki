@@ -1,0 +1,41 @@
+
+## Background
+
+https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
+
+## Core Principles
+
+### Use HTTPS
+
+Always use HTTPS as a transports so that the API is secure out of the gate and consumers are forced to deal with this immediately.
+
+### Use JSON 
+
+JSON is a lightweight and human-readable format. JSON's and define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses formally. 
+
+### Enable Documentation
+
+We should document our API and make it easy for API consumers to find what they're looking for and make the requests and interactions that they need to get their work done. 
+
+## Versioning 
+
+https://stripe.com/blog/api-versioning
+
+## Routing Structure
+
+## Http Method Usage
+
+REST suggests you use HTTP methods like GET, POST, PUT, and DELETE.
+
+
+## Reading
+
+https://www.manning.com/books/the-design-of-web-apis
+
+https://www.manning.com/books/api-design-patterns
+
+https://stripe.com/blog/idempotency
+
+## Videos
+
+- [How To Design A Good API and Why it Matters - 2007](https://www.youtube.com/watch?v=heh4OeB9A-c)
