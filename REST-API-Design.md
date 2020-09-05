@@ -27,8 +27,17 @@ https://stripe.com/blog/api-versioning
 
 REST suggests you use HTTP methods like GET, POST, PUT, and DELETE.
 
+## Guidelines
+
+- [Google](https://google.aip.dev/)
+- https://cloud.google.com/apis/design
+- [Microsoft](https://github.com/microsoft/api-guidelines)
+- https://github.com/tlhunter/consumer-centric-api-design
+- https://www.moesif.com/blog/api-guide/
 
 ## Reading
+
+https://www.amazon.com/REST-API-Design-Handbook-ebook/dp/B00890OBFI
 
 https://www.manning.com/books/the-design-of-web-apis
 
