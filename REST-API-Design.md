@@ -15,7 +15,7 @@ JSON is a lightweight and human-readable format. JSON's and define a [JSON "sche
 
 ### Enable Documentation
 
-We should document our API and make it easy for API consumers to find what they're looking for and make the requests and interactions that they need to get their work done. 
+We should document our API and make it easy for API consumers to find what they're looking for and make the requests and interactions that they need to get their work done. See https://www.openapis.org/ and https://swagger.io/specification/
 
 ## Versioning 
 
