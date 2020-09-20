@@ -5,6 +5,19 @@ https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
 
 ## Core Principles
 
+### Consistency 
+
+The API should be consistent in terminology and practice. This helps the API consumers create implementations that are supportable and more robust, additionally it in trouble shooting and documentation as the API consumer can more easily reason about and depend on the behavior of the API.
+
+### Approachable
+
+Getting starting with consuming the API should be easy through documentation and use of predictable practices. The core use cases should be discoverable and intuitive.
+
+## Dependable 
+
+Breaking changes are more harmful API consumers experience than are benefits from new features and improvements. Do not make breaking changes
+Performance issues should not be present. Changes should be introduced via thorough review and careful justification against the trade-offs.
+
 ### Use HTTPS
 
 Whenever possible enable and use HTTPS as a transport so that the API is secure out of the gate and consumers are forced to deal with this immediately.
