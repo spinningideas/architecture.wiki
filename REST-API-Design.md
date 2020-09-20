@@ -1,7 +1,13 @@
 
 ## Background
 
-https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
+- https://en.wikipedia.org/wiki/Roy_Fielding
+
+- https://en.wikipedia.org/wiki/Representational_state_transfer
+
+- https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
+
+- https://twobithistory.org/2020/06/28/rest.html
 
 ## Core Principles
 
@@ -121,6 +127,38 @@ Given documented resources of people/addresses/orders/shipments
 Avoid:
 
 /deliveries/getDeliveries?{orderNumber}=### - returns all shipments for given order but uses HTTP verb in name, uses operator ? in url, does not refer to documented resources, and does not reference orders which is a parent in hierarchy of people -> orders -> shipments
+
+### Real World Use Cases
+
+What about use cases that don't fit into a simple resource and its basic CRUD operations?
+
+This is where things can get complicated or opinionated and there are a number of approaches. Sometimes you really have no way to map the action to a sensible RESTful structure and NOT using a noun to name the route makes sense. You can restructure the action to appear like a field of a resource or treat it like a sub-resource with RESTful principles. 
+
+Example #1 - Toggle or Add/Remove:
+
+There are sometimes use cases to add or remove or toggle a property on a thing (perhaps this could have used a POST and updated the gist boolean "star" property to true or false)
+
+PUT /people/:id/unfavorite and remove the favorite with DELETE /people/:id/favorite.
+
+Example #2 - Application Search:
+
+There are sometimes concrete use cases for searching across a system or doing a multi-resource search that doesn't really make sense to be applied to a specific resource's endpoint. In this case, /search would make the most sense even though it isn't a resource. This is OK - just do what's right from the perspective of the API consumer, be consistent, and document things clearly to avoid confusion.
+
+POST /search
+
+{
+  searchTerm:"Smith"
+}
+
+Example #3 - Resource Search:
+
+There are sometimes concrete use cases to search a specific resource search. In this case, /person/search would make the most sense even though it isn't a resource. This is OK - just do what's right from the perspective of the API consumer, be consistent, and document things clearly to avoid confusion.
+
+POST /people/search
+
+{
+  searchTerm:"Smith"
+}
 
 ## Breaking Changes
 
