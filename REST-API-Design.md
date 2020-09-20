@@ -40,9 +40,9 @@ In general a resource should be a noun that make sense from the perspective of t
 
 ### Plurality
 
-There subject of plurality of naming resources is subjective and you should be consistent avoid grammatical confusion for such nouns as person (becomes people in plural form)
+There subject of plurality of naming resources is subjective and you should be consistent to avoid grammatical confusion for nouns as person (becomes people in plural form)
 
-There are often more use cases for returning collections versus a single item and thus we should use plural form. Other parts of the underlying system such as databases often use plural form. Tables usually have more than one entry and are named to reflect that, so to be consistent with them, we should use the same language as the table the API accesses. 
+There are often more use cases for returning collections versus a single item and thus we should use plural form. Other parts of the underlying system such as database tables usually have more than one entry and are named to reflect that, so to be consistent with them, we should use the same plurality across the system. 
 
 Example: 
 
@@ -58,11 +58,13 @@ For instance, if we want an endpoint to get the addresses for a person, we shoul
 
 Example: 
 
-/people/{id}/addresses
+/people/{personId}/addresses - returns all addresses for given person
+
+/people/{personId}/orders/{orderId}/products - returns all products for given persons order
 
 ## HTTP Method Usage
 
-REST suggests you use HTTP methods like GET, POST, PUT, and DELETE but there are additional verbs like PATCH that enable partial updates.
+REST by design leverages the inherit HTTP methods GET, POST, PUT, and DELETE and there are additional verbs like PATCH that enable partial updates.
 
 In order to reduce complexity and simplify what callers have to consider in terms of verbs used it can be helpful to use only GET, POST, PUT, and DELETE and document this decision for API consumers.
 
@@ -94,6 +96,23 @@ See more detailed info on possible set of codes: https://restfulapi.net/http-sta
 
 The topic of how to structure routes in REST APIs is complicated and subject to opinion
 
+In general one should leverage the Plurality and Hierarchy guidelines and strive to be consistent
+
+Guidelines:
+
+1) Use plural form 
+2) Leverage hierarchical structure carefully
+3) Avoid use of verbs or RPC style naming
+
+Example: 
+
+/people/{personId}/addresses - returns all addresses for given person
+
+/orders/{orderId}/shipments/{shippingId} - returns specific shipment for given order which may have more than one
+
+Avoid:
+
+/deliveries/getDeliveries?{orderId}=### - returns all deliveries for given order but uses HTTP verb in name and uses operator ? in url and does not reference orders which is the parent in hierarchy of orders -> shipments
 
 ## Breaking Changes
 
