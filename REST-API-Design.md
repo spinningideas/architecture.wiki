@@ -24,7 +24,7 @@ Enable and use HTTPS and SSL as a transport so that the API is secure out of the
 
 ### Idiomatic
 
-Use JSON - JSON is human-readable and relatively lightweight format that is platform agnostic. You can allows you to define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses using this format. 
+Use JSON - JSON is human-readable and relatively lightweight format that is platform agnostic. While JSON is very basic one can define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses using this format and emerging standards and tools are improving its usefulness. 
 
 Use HTTP verbs and response codes as they form the basis of the web and its built in protocols
 
