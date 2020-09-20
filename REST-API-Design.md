@@ -15,7 +15,7 @@ Getting starting with consuming the API should be easy through documentation and
 
 ### Dependable 
 
-Breaking changes are more harmful API consumers experience than are benefits from new features and improvements. Do not make breaking changes
+Breaking changes are more harmful  to an API consumers experience than are the benefits from new features and improvements. Do not make breaking changes
 Performance issues should not be present. Changes should be introduced via thorough review and careful justification against the trade-offs.
 
 ### Secure - Use HTTPS
