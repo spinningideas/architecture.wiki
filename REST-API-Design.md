@@ -160,27 +160,6 @@ POST /people/search
   searchTerm:"Smith"
 }
 
-## Breaking Changes
-
-In general one should never make a change that would break implementation written by API consumers
-
-Breaking changes include:
-
-- a change in the format of the response data (renaming or removing a property on object in response payload)
-- a change in the response type (i.e. changing an integer to a float)
-- removing any part of the API.
-
-Breaking changes should always result in a change to the major version number for an API or content response type.
-
-Non-breaking changes are considered to by things like adding new endpoints or new response data points are acceptable. It can be helpful to track the versions of APIs when changes are made to support customers who may be receiving cached versions of data or may be experiencing other API issues.
-
-## Versioning 
-
-In general one should strive to only make non breaking evolutionary changes however there are times when one needs to make significant changes and thus introduce a new version so callers can gracefully repoint to the new version as they are able without any breakages to their implementations.
-
-- https://restfulapi.net/versioning/
-- https://stripe.com/blog/api-versioning
-
 ## Filtering/Searching, Paging, Sorting
 
 Enable filtering and searching so that API consumers can find data.
@@ -202,6 +181,27 @@ There are a huge number of approaches and opinions on paging and filtering and s
 - [wordpress REST API](https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/)
 - https://nordicapis.com/everything-you-need-to-know-about-api-pagination/
 - [atlassian confluence](https://developer.atlassian.com/server/confluence/pagination-in-the-rest-api/)
+
+## Breaking Changes
+
+In general one should never make a change that would break implementation written by API consumers
+
+Breaking changes include:
+
+- a change in the format of the response data (renaming or removing a property on object in response payload)
+- a change in the response type (i.e. changing an integer to a float)
+- removing any part of the API.
+
+Breaking changes should always result in a change to the major version number for an API or content response type.
+
+Non-breaking changes are considered to by things like adding new endpoints or new response data points are acceptable. It can be helpful to track the versions of APIs when changes are made to support customers who may be receiving cached versions of data or may be experiencing other API issues.
+
+## Versioning 
+
+In general one should strive to only make non breaking evolutionary changes however there are times when one needs to make significant changes and thus introduce a new version so callers can gracefully repoint to the new version as they are able without any breakages to their implementations.
+
+- https://restfulapi.net/versioning/
+- https://stripe.com/blog/api-versioning
 
 ## Guidelines
 
