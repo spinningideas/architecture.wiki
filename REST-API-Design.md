@@ -19,7 +19,17 @@ We should document our API and make it easy for API consumers to find what they'
 
 - https://github.com/OAI/OpenAPI-Specification#the-openapi-specification
 
-## Routing Structure
+## Resources
+
+The key principles of REST involve separating your API into resources. These resources are manipulated using HTTP requests where the method (GET, POST, PUT, PATCH, DELETE) has specific meaning.
+
+In general a resource should be a noun that make sense from the perspective of the API consumer, not verbs. To be clear: a noun is a thing, a verb is what you do to it. Some of nouns would be person or product or a customer.
+
+### Plurality
+
+There is also the subject of plurality of naming resources
+
+In general one should be consistent and use singular form to avoid grammatical confusion for such nouns as person (becomes people in plural form)
 
 ## HTTP Method Usage
 
@@ -35,6 +45,8 @@ In order to reduce complexity and simplify what callers have to consider in term
 | PATCH	| Partially update resource | Update subset of properties on existing resource given inputs in request body or url |
 | DELETE | Remove resource | Remove the resource from system having identifiers provided in url |
 
+See more: https://restfulapi.net/http-methods/
+
 ## HTTP Response Codes
 
 There are a number of possible HTTP response codes but in general to keep it simple and reduce the logic needed on the consumers of the API its often helpful to standardize on the following 5 status codes and document this decision for API consumers.
@@ -48,6 +60,11 @@ There are a number of possible HTTP response codes but in general to keep it sim
 | 500 | Error | Signals that a non-recoverable error occurred on the server |
 
 See more detailed info on possible set of codes: https://restfulapi.net/http-status-codes/
+
+## Routing Structure
+
+The topic of how to structure routes in REST APIs is complicated and subject to opinion
+
 
 ## Breaking Changes
 
