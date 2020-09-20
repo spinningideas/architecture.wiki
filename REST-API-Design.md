@@ -7,7 +7,7 @@ https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
 
 ### Consistent
 
-The API should be consistent in terminology and practice. This helps the API consumers create implementations that are supportable and more robust, additionally it in trouble shooting and documentation as the API consumer can more easily reason about and depend on the behavior of the API.
+The API should be consistent in terminology and practice. This helps the API consumers create implementations that are supportable and more robust, additionally consistency helps in trouble shooting as the API consumer can more easily reason about and depend on the behavior of the API.
 
 ### Approachable
 
