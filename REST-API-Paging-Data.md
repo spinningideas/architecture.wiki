@@ -2,7 +2,7 @@ Examples of Paging Data in REST APIs
 
 ## C Sharp
 
-- https://github.com/spinningideas/dotnet-project-accelerator/blob/68535b38d7a6074de9a810fb1faadd1f949991e9/DNPA.API/Controllers/CountriesController.cs#L43
+- [.NET Core API](https://github.com/spinningideas/dotnet-project-accelerator/blob/68535b38d7a6074de9a810fb1faadd1f949991e9/DNPA.API/Controllers/CountriesController.cs#L43)
 
 ## Node/Javascript
 
