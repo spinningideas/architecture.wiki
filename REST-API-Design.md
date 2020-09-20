@@ -19,17 +19,13 @@ We should document our API and make it easy for API consumers to find what they'
 
 - https://github.com/OAI/OpenAPI-Specification#the-openapi-specification
 
-## Versioning 
-
-- https://stripe.com/blog/api-versioning
-
 ## Routing Structure
 
 ## HTTP Method Usage
 
 REST suggests you use HTTP methods like GET, POST, PUT, and DELETE but there are additional verbs like PATCH that enable partial updates.
 
-In order to reduce complexity and simplify what callers have to consider in terms of verbs used it can be helpful to use only GET, POST, PUT, and DELETE and document this decision.
+In order to reduce complexity and simplify what callers have to consider in terms of verbs used it can be helpful to use only GET, POST, PUT, and DELETE and document this decision for API consumers.
 
 | HTTP Verb | Description | Usage |
 |--|--|--|
@@ -41,15 +37,42 @@ In order to reduce complexity and simplify what callers have to consider in term
 
 ## HTTP Response Codes
 
+There are a number of possible HTTP response codes but in general to keep it simple and reduce the logic needed on the consumers of the API its often helpful to standardize on the following 5 status codes and document this decision for API consumers.
+
 | HTTP Code | Description | Usage |
 |--|--|--|
 | 200 | Success| Signals that given operation was successful |
-| 204 | Success but no content returned | Signals that given operation was successful but no response body content provided or needed |
+| 300 | Redirect  | Signals that given operation requires making an additional request using response body content provided |
+| 400 | Bad Request | Signals that operation was invalid from the client side |
 | 404 | Not Found | Signals that resource requested was not found |
-| 405 | Method Not Allowed | Signals that the verb used or operation was not valid for given url and resource |
 | 500 | Error | Signals that a non-recoverable error occurred on the server |
 
+See more detailed info on possible set of codes: https://restfulapi.net/http-status-codes/
+
+## Breaking Changes
+
+In general one should never make a change that would break implementation written by API consumers
+
+Breaking changes include:
+
+- a change in the format of the response data (renaming or removing a property on object in response payload)
+- a change in the response type (i.e. changing an integer to a float)
+- removing any part of the API.
+
+Breaking changes should always result in a change to the major version number for an API or content response type.
+
+Non-breaking changes are considered to by things like adding new endpoints or new response data points are acceptable. It can be helpful to track the versions of APIs when changes are made to support customers who may be receiving cached versions of data or may be experiencing other API issues.
+
+## Versioning 
+
+In general one should strive to only make non breaking evolutionary changes however there are times when one needs to make significant changes and thus introduce a new version so callers can gracefully repoint to the new version as they are able without any breakages to their implementations.
+
+- https://restfulapi.net/versioning/
+- https://stripe.com/blog/api-versioning
+
 ## Guidelines
+
+There are many guidelines produced by various large companies or projects that can serve as helpful references when you are considering what approaches you could like to adopt with any API you are creating or altering.
 
 - [Google](https://google.aip.dev/)
 - https://cloud.google.com/apis/design
@@ -60,6 +83,8 @@ In order to reduce complexity and simplify what callers have to consider in term
 - https://www.moesif.com/blog/api-guide/
 
 ## Reading
+
+The topic of REST APIs and their design has quite a bit of history and discussion
 
 https://www.amazon.com/REST-API-Design-Handbook-ebook/dp/B00890OBFI
 
