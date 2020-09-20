@@ -26,9 +26,9 @@ Enable and use HTTPS and SSL as a transport so that the API is secure out of the
 
 JSON is human-readable and relatively lightweight format that is platform agnostic. You can allows you to define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses using this format. 
 
-### Enable Documentation
+### Documented
 
-We should document our API and make it easy for API consumers to find what they're looking for and make the requests and interactions that they need to get their work done. See https://www.openapis.org/ and https://swagger.io/specification/
+One should document the API and make it easy for API consumers to find what they're looking for and create implementations via clear examples and interactive documentation for the requests and responses of the API. See https://www.openapis.org/ and https://swagger.io/specification/
 
 - https://github.com/OAI/OpenAPI-Specification#the-openapi-specification
 
