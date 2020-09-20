@@ -40,9 +40,25 @@ In general a resource should be a noun that make sense from the perspective of t
 
 ### Plurality
 
-There is also the subject of plurality of naming resources
+There subject of plurality of naming resources is subjective and you should be consistent avoid grammatical confusion for such nouns as person (becomes people in plural form)
 
-In general one should be consistent and use singular form to avoid grammatical confusion for such nouns as person (becomes people in plural form)
+There are often more use cases for returning collections versus a single item and thus we should use plural form. Other parts of the underlying system such as databases often use plural form. Tables usually have more than one entry and are named to reflect that, so to be consistent with them, we should use the same language as the table the API accesses. 
+
+Example: 
+
+/people - returns all people
+
+/people/{id} - returns single person having given identifier
+
+### Hierarchy
+
+The presence of hierarchical objects can create issues in designs as it relates to providing the path of the endpoints that refer to nested resources. In order to reference hierarchical objects one should append the nested resource as the name of the path that comes after the parent resource.
+
+For instance, if we want an endpoint to get the addresses for a person, we should append the /addresses path to the end of the /people path. 
+
+Example: 
+
+/people/{id}/addresses
 
 ## HTTP Method Usage
 
@@ -111,6 +127,7 @@ There are many guidelines produced by various large companies or projects that c
 - https://github.com/tlhunter/consumer-centric-api-design 
 - https://github.com/tlhunter/consumer-centric-api-design/blob/master/pdf/Consumer-Centric%20API%20Design%20v0.4.0.pdf
 - https://www.moesif.com/blog/api-guide/
+- https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/
 
 ## Reading
 
