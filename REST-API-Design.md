@@ -155,7 +155,7 @@ When you combine a consistent approach to paging and searching and sorting you p
 
 Examples:
 
-https://github.com/spinningideas/architecture/wiki/REST-API-PagingData
+https://github.com/spinningideas/architecture/wiki/REST-API-Paging-Data
 
 See More:
 
