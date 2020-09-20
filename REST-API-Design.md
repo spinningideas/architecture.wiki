@@ -18,13 +18,13 @@ Getting starting with consuming the API should be easy through documentation and
 Breaking changes are more harmful API consumers experience than are benefits from new features and improvements. Do not make breaking changes
 Performance issues should not be present. Changes should be introduced via thorough review and careful justification against the trade-offs.
 
-### Use HTTPS
+### Secure - Use HTTPS
 
 Enable and use HTTPS and SSL as a transport so that the API is secure out of the gate and consumers are forced to deal with this immediately.
 
-### Use JSON 
+### Idiomatic - Use JSON 
 
-JSON is a lightweight and human-readable format that also allows you to define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses. 
+JSON is human-readable and relatively lightweight format that is platform agnostic. You can allows you to define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses using this format. 
 
 ### Enable Documentation
 
