@@ -66,9 +66,9 @@ For instance, if we want an endpoint to get the addresses for a person, we shoul
 
 Example: 
 
-/people/{personId}/addresses - returns all addresses for given person
+/people/{id}/addresses - returns all addresses for given person
 
-/people/{personId}/orders/{orderId}/products - returns all products for given persons order
+/people/{id}/orders/{orderId}/products - returns all products for given persons order
 
 ## HTTP Method Usage
 
@@ -138,7 +138,7 @@ Example #1 - Toggle or Add/Remove:
 
 There are sometimes use cases to add or remove or toggle a property on a thing (perhaps this could have used a POST and updated the gist boolean "star" property to true or false)
 
-PUT /people/:id/unfavorite and remove the favorite with DELETE /people/:id/favorite.
+PUT /people/{id}/unfavorite and remove the favorite with DELETE /people/{id}/favorite.
 
 Example #2 - Application Search:
 
