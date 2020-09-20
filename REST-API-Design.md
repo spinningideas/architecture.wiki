@@ -22,9 +22,11 @@ Performance issues should not be present. Changes should be introduced via thoro
 
 Enable and use HTTPS and SSL as a transport so that the API is secure out of the gate and consumers are forced to deal with this immediately.
 
-### Idiomatic - Use JSON 
+### Idiomatic
 
-JSON is human-readable and relatively lightweight format that is platform agnostic. You can allows you to define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses using this format. 
+Use JSON - JSON is human-readable and relatively lightweight format that is platform agnostic. You can allows you to define a [JSON "schema"](https://json-schema.org/) to document the supported requests/responses using this format. 
+
+Use HTTP verbs and response codes as they form the basis of the web and its built in protocols
 
 ### Documented
 
