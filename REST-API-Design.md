@@ -94,25 +94,31 @@ See more detailed info on possible set of codes: https://restfulapi.net/http-sta
 
 ## Routing Structure
 
-The topic of how to structure routes in REST APIs is complicated and subject to opinion
+Routing pertains to the urls or endpoints for resources.
 
-In general one should leverage the Plurality and Hierarchy guidelines and strive to be consistent
+The topic of how to structure routes in REST APIs is complicated and subject to opinion.
+
+In general one should leverage the Plurality and Hierarchy guidelines, strive to be consistent, and keep it simple
 
 Guidelines:
 
 1) Use plural form 
 2) Leverage hierarchical structure carefully
 3) Avoid use of verbs or RPC style naming
+4) Avoid use of operators in url (eg ? or ! or & or =)
+4) Only place identifiers in urls, if other things need to be passed use a POST and the body to provide such information (eg for searching or filtering or paging)
 
-Example: 
+Examples: 
 
-/people/{personId}/addresses - returns all addresses for given person
+Given documented resources of people/addresses/orders/shipments
 
-/orders/{orderId}/shipments/{shippingId} - returns specific shipment for given order which may have more than one
+/people/{id}/addresses - returns all addresses for given person
+
+/people/{id}/orders/{orderNumber}/shipments/{shipmentTrackingNumber}/addresses - returns addresses for shipments for given order (may be only one)
 
 Avoid:
 
-/deliveries/getDeliveries?{orderId}=### - returns all deliveries for given order but uses HTTP verb in name and uses operator ? in url and does not reference orders which is the parent in hierarchy of orders -> shipments
+/deliveries/getDeliveries?{orderNumber}=### - returns all shipments for given order but uses HTTP verb in name, uses operator ? in url, does not refer to documented resources, and does not reference orders which is a parent in hierarchy of people -> orders -> shipments
 
 ## Breaking Changes
 
@@ -134,6 +140,27 @@ In general one should strive to only make non breaking evolutionary changes howe
 
 - https://restfulapi.net/versioning/
 - https://stripe.com/blog/api-versioning
+
+## Filtering/Searching, Paging, Sorting
+
+Enable filtering and searching so that API consumers can find data.
+
+Paginate data so that the amount of data being returned is manageable and does not take up resources for too long by trying to get all the requested data at once (for performance and usability).
+
+Provide sorting so that API consumers can control how the data is returned
+
+When you combine a consistent approach to paging and searching and sorting you provide a great pattern for consumers to get data in a reasonable fashion that lowers issues with performance and usability.
+
+Examples:
+
+
+See More:
+
+There are a huge number of approaches and opinions on paging and filtering and sorting
+
+- [wordpress REST API](https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/)
+- https://nordicapis.com/everything-you-need-to-know-about-api-pagination/
+- [atlassian confluence](https://developer.atlassian.com/server/confluence/pagination-in-the-rest-api/)
 
 ## Guidelines
 
