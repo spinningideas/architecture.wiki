@@ -13,20 +13,20 @@
 
 ### Consistent
 
-The API should be consistent in terminology and practice. This helps the API consumers create implementations that are supportable and more robust, additionally consistency helps in trouble shooting as the API consumer can more easily reason about and depend on the behavior of the API.
+The API should be consistent in terminology and practice. This helps the API consumers create implementations that are supportable and more robust. Additionally consistency helps in trouble shooting as the API consumer can more easily reason about and depend on the behavior of the API.
 
 ### Approachable
 
-Getting starting with consuming the API should be easy through documentation and use of predictable practices. The core use cases should be discoverable and intuitive.
+Getting starting with consuming the API should be easy through documentation and use of predictable practices. The core use cases should be discover-able and intuitive.
 
 ### Dependable 
 
-Breaking changes are more harmful  to an API consumers experience than are the benefits from new features and improvements. Do not make breaking changes
+Breaking changes are more harmful  to an API consumers experience than are the benefits from new features and improvements. Do not make breaking changes.
 Performance issues should not be present. Changes should be introduced via thorough review and careful justification against the trade-offs.
 
 ### Secure - Use HTTPS
 
-Enable and use HTTPS and SSL as a transport so that the API is secure out of the gate and consumers are forced to deal with this immediately.
+Enable and use HTTPS and SSL as a transport so that the API is secure out of the gate and consumers are forced to deal with this immediately and always use this layer of data protection.
 
 ### Idiomatic
 
@@ -36,7 +36,7 @@ Use HTTP verbs and response codes as they form the basis of the web and its buil
 
 ### Documented
 
-One should document the API and make it easy for API consumers to find what they're looking for and create implementations via clear examples and interactive documentation for the requests and responses of the API. See https://www.openapis.org/ and https://swagger.io/specification/
+One should document the API and make it easy for API consumers to find what they're looking for and allow creation of implementations via clear examples and interactive documentation for the requests and responses of the API. See https://www.openapis.org/ and https://swagger.io/specification/
 
 - https://github.com/OAI/OpenAPI-Specification#the-openapi-specification
 
@@ -110,7 +110,7 @@ Routing pertains to the urls or endpoints for resources.
 
 The topic of how to structure routes in REST APIs is complicated and subject to opinion.
 
-In general one should leverage the Plurality and Hierarchy guidelines, strive to be consistent, and keep it simple
+In general one should leverage the Plurality and Hierarchy guidelines, strive to be consistent, and keep it simple.
 
 Guidelines:
 
@@ -118,7 +118,7 @@ Guidelines:
 2) Use lower case alphabetic and avoid special characters
 3) Avoid use of operators in url (eg ? or ! or & or =)
 4) Leverage hierarchical structure carefully
-5) Avoid use of verbs or RPC style naming
+5) Avoid use of verbs (get, set, process) or RPC style naming (getPerson)
 6) Only place identifiers in urls, if other things need to be passed use a POST and the body to provide such information (eg for searching or filtering or paging)
 
 Examples: 
@@ -137,11 +137,11 @@ Avoid:
 
 What about use cases that don't fit into a simple resource and its basic CRUD operations?
 
-This is where things can get complicated or opinionated and there are a number of approaches. Sometimes you really have no way to map the action to a sensible RESTful structure and NOT using a noun to name the route makes sense. You can restructure the action to appear like a field of a resource or treat it like a sub-resource with RESTful principles. 
+This is where things can get complicated or opinionated and there are a number of approaches. Sometimes you really have no way to map the action on a resource to a sensible RESTful structure and NOT using a noun to name the route makes sense. You can restructure the request to appear like a field of a resource or treat it like a sub-resource with RESTful principles. 
 
-Example #1 - Toggle or Add/Remove:
+Example #1 - Add/Remove:
 
-There are sometimes use cases to add or remove or toggle a property on a thing (perhaps this could have used a POST and updated the gist boolean "star" property to true or false)
+There are sometimes use cases to add or remove something to a child collection of a resource - an example is use case to update the collection of "favorites" for a person to add or remove from this collection:
 
 PUT /people/{id}/unfavorite and remove the favorite with DELETE /people/{id}/favorite.
 
@@ -167,9 +167,15 @@ POST /people/search
 
 ## Filtering/Searching, Paging, Sorting
 
+### Filtering/Searching
+
 Enable filtering and searching so that API consumers can find data.
 
+### Paging
+
 Paginate data so that the amount of data being returned is manageable and does not take up resources for too long by trying to get all the requested data at once (for performance and usability).
+
+### Sorting
 
 Provide sorting so that API consumers can control how the data is returned
 
@@ -181,7 +187,7 @@ https://github.com/spinningideas/architecture/wiki/REST-API-Paging-Data
 
 See More:
 
-There are a huge number of approaches and opinions on paging and filtering and sorting
+There are a number of approaches and opinions on paging and filtering and sorting:
 
 - [wordpress REST API](https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/)
 - https://nordicapis.com/everything-you-need-to-know-about-api-pagination/
@@ -189,7 +195,7 @@ There are a huge number of approaches and opinions on paging and filtering and s
 
 ## Breaking Changes
 
-In general one should never make a change that would break implementation written by API consumers
+In general one should never make a change that would break implementation written by API consumers.
 
 Breaking changes include:
 
@@ -199,7 +205,12 @@ Breaking changes include:
 
 Breaking changes should always result in a change to the major version number for an API or content response type.
 
-Non-breaking changes are considered to by things like adding new endpoints or new response data points are acceptable. It can be helpful to track the versions of APIs when changes are made to support customers who may be receiving cached versions of data or may be experiencing other API issues.
+Non-breaking changes include:
+
+- adding new endpoints
+- new response data points are acceptable (however you MUST provide defaults for any new values for requests that create or update existing resources so that requests from API consumers that are not yet aware of the new properties can still call the endpoints and new or updated resource data points are set correctly)
+
+It can be helpful to track the versions of APIs when changes are made to support customers who may be receiving cached versions of data or may be experiencing other API issues.
 
 ## Versioning 
 
@@ -207,6 +218,34 @@ In general one should strive to only make non breaking evolutionary changes howe
 
 - https://restfulapi.net/versioning/
 - https://stripe.com/blog/api-versioning
+
+### Route Based
+
+Use route based versioning as it provides clarity to API Consumers which version they are calling and ensures that they must clearly opt in to new versions which contain breaking changes. In this approach API consumers provide the version in each request in a route segment at the top most level.
+
+You can indicate clearly that the route segment is for versioning by prefixing value with at "v" (eg v1 for version 1 or v2 for version 2)
+
+Example:
+
+```
+curl -H “Accepts-version: 1.0”
+http://example.com/api/v1/people
+```
+
+### Custom Headers
+
+REST APIs can also be versioned by providing custom headers with the version number included as a "Accepts-version" header.
+
+The main difference between this approach and the route based one is that it doesn’t clutter the URI with versioning information however API consumers still need to provide a version in a header and thus requiring API Consumers to add custom headers is additional work for each request versus just adding a version segment to all requests.
+
+Example:
+
+Versioning through custom headers
+
+```
+curl -H “Accepts-version: 1.0”
+http://example.com/api/people
+```
 
 ## Guidelines
 
