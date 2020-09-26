@@ -46,6 +46,10 @@ The key principles of REST involve separating your API into resources. These res
 
 In general a resource should be a noun that make sense from the perspective of the API consumer, not verbs. To be clear: a noun is a thing, a verb is what you do to it. Some of nouns would be person or product or a customer.
 
+### Casing
+
+Use lower case to avoid issues or confusion on API consumers caused by using mix of upper and lower case characters such as pascal or camel casing. 
+
 ### Plurality
 
 There subject of plurality of naming resources is subjective and you should be consistent to avoid grammatical confusion for nouns as person (becomes people in plural form)
@@ -111,10 +115,11 @@ In general one should leverage the Plurality and Hierarchy guidelines, strive to
 Guidelines:
 
 1) Use plural form 
-2) Leverage hierarchical structure carefully
-3) Avoid use of verbs or RPC style naming
-4) Avoid use of operators in url (eg ? or ! or & or =)
-4) Only place identifiers in urls, if other things need to be passed use a POST and the body to provide such information (eg for searching or filtering or paging)
+2) Use lower case alphabetic and avoid special characters
+3) Avoid use of operators in url (eg ? or ! or & or =)
+4) Leverage hierarchical structure carefully
+5) Avoid use of verbs or RPC style naming
+6) Only place identifiers in urls, if other things need to be passed use a POST and the body to provide such information (eg for searching or filtering or paging)
 
 Examples: 
 
