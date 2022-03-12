@@ -259,6 +259,7 @@ There are many guidelines produced by various large companies or projects that c
 - https://github.com/tlhunter/consumer-centric-api-design/blob/master/pdf/Consumer-Centric%20API%20Design%20v0.4.0.pdf
 - https://www.moesif.com/blog/api-guide/
 - https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/
+- https://r.bluethl.net/how-to-design-better-apis
 
 ## Reading
 
